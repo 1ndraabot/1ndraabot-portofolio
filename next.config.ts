@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -8,6 +9,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
+    // Sematkan root ke folder proyek ini — ada package-lock.json liar di
+    // folder home (di luar repo) yang mengacaukan deteksi otomatis Turbopack.
+    root: path.resolve(),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

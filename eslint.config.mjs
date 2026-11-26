@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Mockup desain & runtime vendornya — referensi, bukan kode aplikasi
+    // (lihat docs/README.md dan docs/development-procedures.md).
+    "docs/**",
   ]),
 ]);
 

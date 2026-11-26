@@ -1,26 +1,128 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Token desain — sumber: docs/design-system.md §1 (jangan menambah nilai
+ * di luar daftar itu; lihat docs/development-procedures.md §1 & §5).
+ *
+ * Tailwind v4: token --color-* menghasilkan utility (bg-bg, text-cream,
+ * bg-accent, ...), token --animate-* menghasilkan animate-*.
+ * Desain ini dark-first tunggal — tidak ada mode terang.
+ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  /* Warna — design-system.md §1.1 */
+  --color-bg: #0b0b0a;
+  --color-cream: #ede6df;
+  --color-accent: #ffb800;
+  --color-teal: #6fd0c6;
+  --color-orange: #ff7a00;
+  --color-red: #ff4d6d;
+  --color-lime: #a6e070;
+  --color-surface-dark: #171614;
+  --color-border-dark: #35322d;
+  --color-muted: #bdb6ae;
+  --color-grid-line: #b9b1a8;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Radius — design-system.md §1.3 */
+  --radius-card: 12px;
+  --radius-badge: 10px;
+
+  /* Animasi loop — design-system.md §4.2 (durasi/easing tidak boleh diubah) */
+  --animate-marquee: rs-run 32s linear infinite;
+  --animate-float: rs-float 6s ease-in-out infinite alternate;
+  --animate-float-slow: rs-float 9s ease-in-out -3s infinite alternate;
+  --animate-spin-slow: rs-spin 18s linear infinite;
+
+  @keyframes rs-run {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes rs-float {
+    to {
+      translate: 0 -24px;
+    }
+  }
+  @keyframes rs-spin {
+    to {
+      rotate: 360deg;
+    }
   }
 }
 
+/* Font — design-system.md §1.2. Variabel --font-anton/--font-inter
+   didefinisikan next/font di app/layout.tsx. */
+@theme inline {
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-cream);
+}
+
+/*
+ * Efek khusus (class rs-*) — nilai disalin dari mockup docs/Main.dc.html
+ * via design-system.md §4. Dipakai lintas seksi, jadi didefinisikan di sini.
+ */
+
+/* Pill CTA: naik saat hover (§4.2) */
+.rs-pill {
+  transition: transform 0.2s;
+}
+.rs-pill:hover {
+  transform: translateY(-3px);
+}
+
+/* Tile proyek: zoom gambar saat hover (§4.2) */
+.rs-tile img {
+  transition: transform 0.5s;
+}
+.rs-tile:hover img {
+  transform: scale(1.05);
+}
+
+/* Track marquee: dua span identik berjajar, loop translateX(-50%) (§3, §4.2) */
+.rs-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+}
+
+/* Teks ghost outline di latar seksi (§3) */
+.rs-ghost {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(120px, 19vw, 290px);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(237, 230, 223, 0.13);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Panel keahlian krem dengan grid garis 72px (§2 poin 3) */
+.rs-grid-panel {
+  background-color: var(--color-cream);
+  background-image:
+    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Aksesibilitas — design-system.md §4.3: matikan semua animasi loop & hover */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-float,
+  .animate-float-slow,
+  .animate-spin-slow {
+    animation: none;
+  }
+  .rs-pill,
+  .rs-tile img {
+    transition: none;
+  }
 }
