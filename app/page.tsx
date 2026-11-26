@@ -2,12 +2,13 @@ import { Nav } from "@/app/components/sections/Nav";
 import { Hero } from "@/app/components/sections/Hero";
 import { SkillsPanel } from "@/app/components/sections/SkillsPanel";
 import { About } from "@/app/components/sections/About";
+import { Experience } from "@/app/components/sections/Experience";
 import { Footer } from "@/app/components/sections/Footer";
 import { Marquee } from "@/app/components/ui/Marquee";
 import { profile } from "@/content/profile";
 
 // Urutan render sesuai design-system.md §2. Seksi berikutnya menyusul
-// per fase di docs/PRD.md §7 (Fase 4: Pengalaman).
+// per fase di docs/PRD.md §7 (Fase 5: Proyek).
 export default function Home() {
   return (
     <>
@@ -19,6 +20,7 @@ export default function Home() {
           <Marquee teks={profile.marquee.teknologi} />
         </div>
         <About />
+        <Experience />
       </main>
       <Footer />
     </>
