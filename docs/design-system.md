@@ -80,6 +80,8 @@ Skala body (Inter):
 | Padding atas seksi   | `128px` (kontak `144px`) |
 | Padding bawah seksi  | `32px` (kontak `96px`) |
 | Gap umum             | `16–48px` (grid kartu `20px`) |
+| Menjorok panel keahlian (margin kanan) | `clamp(16px, 5vw, 72px)` |
+| Padding kanan dalam panel keahlian | `clamp(20px, 6vw, 96px)` |
 | Radius kartu         | `12px` |
 | Radius pill          | `999px` (min-height `44–56px`) |
 | Radius badge         | `10px` |
