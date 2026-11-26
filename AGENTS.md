@@ -7,3 +7,32 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Dokumen Proyek (WAJIB dibaca sebelum menulis kode)
+
+Proyek ini membangun portofolio satu halaman sesuai mockup desain di `docs/`.
+Konsistensi antar kontributor/agent dijaga oleh tiga dokumen berikut — ikuti
+secara berurutan:
+
+1. **`docs/design-system.md`** — sumber kebenaran visual (token warna, tipografi,
+   spasi, komponen, animasi, breakpoint). Semua nilai visual di kode wajib
+   berasal dari token yang terdaftar di sana. Tidak ada warna/font/spacing
+   hardcode di luar file token.
+2. **`docs/PRD.md`** — ruang lingkup, struktur halaman, kriteria penerimaan, dan
+   tabel Profil (single source of truth data diri). Jangan mengarang data di
+   luar tabel itu; placeholder `[...]` dibiarkan sampai diganti melalui file data.
+3. **`docs/development-procedures.md`** — struktur folder, konvensi penamaan,
+   aturan konten (`content/profile.ts`), konvensi commit Git, dan checklist QA /
+   Definition of Done. Pekerjaan dianggap selesai hanya setelah checklist lulus.
+
+Ringkasan aturan kunci:
+
+- Desain (`docs/Main.dc.html`, `docs/Mobile.dc.html`) adalah acuan final; jika
+  kode bertentangan dengan mockup, kode yang diperbaiki.
+- Semua konten profil/proyek dibaca dari `content/profile.ts`, bukan ditulis
+  di dalam komponen.
+- Anchor id seksi tetap: `#atas`, `#tentang`, `#pengalaman`, `#proyek`,
+  `#keahlian`, `#kontak` (dipakai nav & footer).
+- 1 fase implementasi (PRD §7) = 1 commit dengan pesan Conventional Commits
+  berbahasa Indonesia.
+- Sebelum commit: `npm run lint` dan `npm run build` harus lulus.
