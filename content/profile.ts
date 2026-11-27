@@ -42,6 +42,8 @@ export type ProyekTile = {
   ukuran: "besar" | "kecil";
   /** Tile dengan overlay tombol "Lihat demo" (Jelajah Pulau di desain). */
   overlayDemo?: boolean;
+  /** Tujuan tombol overlay (wajib bila overlayDemo aktif). */
+  linkDemo?: string;
   /** Jalur gambar di folder public/ (diisi saat aset siap). */
   gambar: string;
   alt: string;
@@ -246,6 +248,7 @@ export const profile = {
       tipe: "Wisata",
       ukuran: "kecil",
       overlayDemo: true,
+      linkDemo: "[link demo]",
       gambar: "/images/proyek/jelajah-pulau.jpg",
       alt: "Website wisata Jelajah Pulau",
     },
