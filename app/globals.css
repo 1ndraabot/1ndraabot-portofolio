@@ -43,6 +43,8 @@
   --text-hero--line-height: 1.04;
   --text-section: clamp(56px, 8vw, 120px);
   --text-section--line-height: 1.04;
+  /* H2 kontak — bayangan agar terbaca di atas foto, design-system.md §1.2 */
+  --text-shadow-kontak: 0 8px 28px rgba(11, 11, 10, 0.6);
 
   /* Animasi loop — design-system.md §4.2 (durasi/easing tidak boleh diubah) */
   --animate-marquee: rs-run 32s linear infinite;
