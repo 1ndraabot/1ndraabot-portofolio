@@ -114,6 +114,19 @@ pola ini.
 - [ ] Lighthouse mobile: Performance & SEO ≥ 90; CLS < 0.1
 - [ ] Metadata: `<title>` + description sesuai PRD §4.1 F7
 
+**Troubleshooting: CSS terasa "tidak berubah" setelah edit `globals.css`**
+Cache loader Tailwind/Turbopack kadang tidak ter-invalidasi sehingga output
+`.next/static/chunks/*.css` tertinggal versi lama. Bila kelas baru tidak ada di
+CSS hasil build, hapus `.next` lalu build ulang:
+
+```powershell
+Remove-Item ".next" -Recurse -Force
+npm run build
+```
+
+Selalu verifikasi kelas CSS baru benar-benar ter-emit (cari namanya di file CSS
+hasil build), jangan hanya mengandalkan build "Compiled successfully".
+
 ## 9. Mengubah Desain/Konten di Masa Depan
 
 1. Perubahan visual (warna, ukuran, layout) → perbarui `design-system.md`
