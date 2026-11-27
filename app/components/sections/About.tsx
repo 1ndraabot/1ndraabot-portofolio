@@ -78,7 +78,7 @@ export function About() {
         <button
           type="button"
           aria-label="Putar video perkenalan"
-          className="rs-pill absolute left-[calc(50%-52px)] top-[calc(50%-52px)] flex h-[104px] w-[104px] cursor-pointer items-center justify-center rounded-full border-0 bg-cream p-0"
+          className="rs-pill absolute left-[calc(50%-52px)] top-[calc(50%-52px)] flex h-[104px] w-[104px] cursor-pointer items-center justify-center rounded-full border-0 bg-cream p-0 text-bg"
         >
           <svg
             className="ml-2"
@@ -87,7 +87,7 @@ export function About() {
             viewBox="0 0 34 36"
             aria-hidden="true"
           >
-            <path d="M0 0L34 18L0 36Z" fill="#0B0B0A" />
+            <path d="M0 0L34 18L0 36Z" fill="currentColor" />
           </svg>
         </button>
         <div className="absolute left-1/2 top-[calc(50%+68px)] -translate-x-1/2 whitespace-nowrap rounded-full bg-cream px-4 py-2 text-[13px] font-semibold text-bg">

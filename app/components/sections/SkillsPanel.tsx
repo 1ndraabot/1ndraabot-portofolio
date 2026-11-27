@@ -16,7 +16,7 @@ function LingkaranKiri() {
         height={30}
         viewBox="0 0 48 30"
         fill="none"
-        stroke="#0B0B0A"
+        stroke="currentColor"
         strokeWidth={2.5}
         aria-hidden="true"
       >
@@ -58,7 +58,7 @@ function LingkaranTeksMelingkar() {
         <defs>
           <path id="rs-ring" d="M100 22a78 78 0 1 1 -0.1 0" />
         </defs>
-        <text className="font-display" fontSize={23} fill="#0B0B0A">
+        <text className="font-display" fontSize={23} fill="currentColor">
           <textPath href="#rs-ring" textLength={486} lengthAdjust="spacing">
             {stikerKeahlian.teksMelingkar}
           </textPath>
@@ -66,7 +66,7 @@ function LingkaranTeksMelingkar() {
         <path
           d="M82 80L60 100L82 120M118 80L140 100L118 120M108 74L92 126"
           fill="none"
-          stroke="#0B0B0A"
+          stroke="currentColor"
           strokeWidth={7}
         />
       </svg>
@@ -115,7 +115,7 @@ export function SkillsPanel() {
               height={14}
               viewBox="0 0 96 14"
               fill="none"
-              stroke="#0B0B0A"
+              stroke="currentColor"
               strokeWidth={3}
               aria-hidden="true"
             >
