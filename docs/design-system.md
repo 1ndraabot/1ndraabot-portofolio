@@ -18,12 +18,12 @@
 | Token yang disarankan    | Nilai                | Peran di desain |
 | ------------------------ | -------------------- | --------------- |
 | `bg`                     | `#0B0B0A`            | Latar halaman, kartu figcaption tile, latar marquee teks |
-| `cream`                  | `#EDE6DF`            | Teks utama di latar gelap; latar panel keahlian, kartu pendidikan, kartu fakta, tombol putar video, stiker polaroid border |
+| `cream`                  | `#EDE6DF`            | Teks utama di latar gelap; latar panel keahlian, kartu pendidikan, kartu fakta, stiker polaroid border |
 | `accent`                 | `#FFB800`            | Warna aksen utama: pill CTA, badge tahun, marquee, bintang SVG, garis bawah link, blok kuning |
 | `teal`                   | `#6FD0C6`            | Stiker lingkaran "Desain Responsif", kartu fakta Bahasa, kartu keahlian Frontend, karakter `{ }` |
 | `orange`                 | `#FF7A00`            | Badge "JavaScript", kartu keahlian Backend |
 | `red`                    | `#FF4D6D`            | Badge "Performa & SEO", badge tahun magang, karakter `</>`, kartu keahlian — |
-| `lime`                   | `#A6E070`            | Lingkaran "Kode Rapi", kartu pendidikan bootcamp, kartu keahlian Cara Kerja |
+| `lime`                   | `#A6E070`            | Lingkaran "Kode Rapi", kartu keahlian Cara Kerja, kartu sertifikat |
 | `surface-dark`           | `#171614`            | Latar kartu artikel gelap (pengalaman, kartu proyek) |
 | `border-dark`            | `#35322D`            | Border kartu gelap (1px) |
 | `muted`                  | `#BDB6AE`            | Teks sekunder di latar gelap (subjudul kartu, teks kontak footer) |
@@ -107,13 +107,13 @@ Stiker dibiarkan sedikit miring agar terasa "ditempel":
 
 ## 2. Struktur Halaman (Urutan Render)
 
-1. **Nav** — 5 link flex: Tentang · Pengalaman · **Logo "Raka Senja" (Anton 34px)** · Proyek · Kontak; uppercase 14px; target sentuh min-height 44px. Anchor ke `#tentang`, `#pengalaman`, `#atas`, `#proyek`, `#kontak`.
+1. **Nav** — 5 link flex: Tentang · Pengalaman · **Logo "Adhitya Raynar Indrasta" (Anton 34px)** · Proyek · Kontak; uppercase 14px; target sentuh min-height 44px. Anchor ke `#tentang`, `#pengalaman`, `#atas`, `#proyek`, `#kontak`.
 2. **Hero (`#atas`)** — latar foto gelap full-bleed + 2 stiker PNG melayang; polaroid & tag miring; H1 dua kata "Website / Developer" (justify space-between); 2 paragraf intro (max-width 400/380px); CTA: pill kuning "Unduh CV" + link "Hubungi saya" bergaris bawah kuning.
 3. **Panel Keahlian** — panel krem `#EDE6DF` dengan grid-garis 72px, rounded kanan besar, menjorok dari margin kanan; berisi 2 kolom stiker (lingkaran teal 196px, badge Anton miring, lingkaran lime 200px dengan teks melingkar berputar `KODE RAPI • MUDAH DIRAWAT •`) dan foto diri (max-width 470px) dengan keterangan `[Foto Anda, PNG tanpa latar]`.
-4. **Marquee 1** — strip kuning penuh, teks Anton 28px berulang: `HTML + CSS + JavaScript + React + Next.js + Tailwind CSS + WordPress +`.
-5. **Tentang (`#tentang`)** — ghost text "Profil Developer"; H2 "Tentang Raka" + bintang kuning; paragraf pendamping; media video perkenalan (cover editor kode, tinggi `clamp(260px, 38vw, 560px)`, tombol putar bulat 104px, keterangan `[Video perkenalan Anda]`); 3 kartu fakta (Domisili `[Kota Anda]` cream, Pendidikan `[Jurusan]` kuning, Bahasa `[Bahasa dikuasai]` teal).
-6. **Pengalaman (`#pengalaman`)** — ghost "Perjalanan Karrier"; kolom kiri (flex `999 1 520px`) H3 "Kerja" + 3 artikel gelap (badge tahun warna bergantian accent/teal/red); kolom kanan (flex `1 1 320px`) H3 "Pendidikan & Sertifikat" + 3 kartu terang (cream/kuning/lime).
-7. **Proyek (`#proyek`)** — ghost "Karya Pilihan"; grid bento 4 kolom (`grid-auto-rows: clamp(170px, 18vw, 270px)`, gap 20px): tile utama span 2×2 + 4 tile biasa, figcaption kotak gelap kiri-bawah (judul Anton 24/18px + subjudul 12/11px), satu tile ber-overlay "Lihat demo"; di bawahnya 3 kartu proyek rinci (gelap `#171614`, gambar `clamp(220px, 22vw, 300px)`, peran + link Demo/Kode bergaris bawah kuning).
+4. **Marquee 1** — strip kuning penuh, teks Anton 28px berulang: `HTML + CSS + JavaScript + React + Next.js + TypeScript + Tailwind CSS + Supabase +`.
+5. **Tentang (`#tentang`)** — ghost text "Profil Developer"; H2 "Tentang Adhitya" + bintang kuning; paragraf pendamping; **panel deskripsi diri** (latar `surface-dark`, border `border-dark`, radius 12px, padding besar, dua paragraf 16–19px/1.75) di kiri dan **kolom foto kuning** di kanan (foto diri + selotip, disembunyikan ≤700px); 3 kartu fakta (Domisili `Semarang` cream, Pendidikan `Sistem Informasi` kuning, Bahasa `Inggris, Indonesia` teal). Tidak ada video/tombol putar.
+6. **Pengalaman (`#pengalaman`)** — ghost "Perjalanan Karier"; kolom kiri (flex `999 1 520px`) H3 "Kerja" + 2 artikel gelap (badge periode accent/teal; daftar bullet hanya dirender bila `poin` tidak kosong); kolom kanan (flex `1 1 320px`) H3 "Pendidikan" + 1 kartu terang (cream). Di bawah dua kolom: blok **Sertifikat** full-width berisi slider horizontal.
+7. **Proyek (`#proyek`)** — ghost "Karya Pilihan"; **3 kartu proyek besar** dalam grid 3 kolom (gap 20px), tiap kartu: gambar atas (rasio ±16:10, `object-fit: cover`, hover `scale(1.05)`), badan `surface-dark` berisi judul Anton 30px, tipe, deskripsi 1 kalimat, chip teknologi, dan tautan Demo/Kode (hanya bila tersedia). Grid menjadi 1 kolom ≤1100px.
 8. **Keahlian (`#keahlian`)** — ghost "Alat & Teknologi"; grid 4 kartu warna penuh (teal/orange/kuning/lime) berisi ilustrasi SVG outline `#0B0B0A` (stroke 3), H3 Anton 36px, dan chip list `border: 2px solid #0B0B0A; border-radius: 999px; padding: 6px 12px; font: 13px/600`.
 9. **Kontak (`#kontak`)** — latar foto gelap; H2 raksasa "Ayo Kerja Bareng" berbayang; 2 foto miring di sisi kiri/kanan; pill kuning "Kirim email" + pill outline cream "Unduh CV"; baris kontak `[email Anda] · [GitHub] · [LinkedIn] · [WhatsApp]` warna muted.
 10. **Marquee 2** — strip kuning: `Terbuka untuk peluang baru + Mari berdiskusi +`.
@@ -132,7 +132,9 @@ Nama seksi/anchor **tidak boleh diubah** (`#atas`, `#tentang`, `#pengalaman`, `#
 | `Badge` | pill/blok Anton atau Inter-800, warna token, rotasi kecil |
 | `Kartu gelap` | `#171614`, border `#35322D`, radius 12px, padding 26px |
 | `Kartu warna` | token terang, teks `#0B0B0A`, radius 12px, padding 22–26px |
-| `Tile proyek` | `overflow: hidden`, gambar `object-fit: cover`; hover gambar `scale(1.05)` 0.5s; figcaption absolute kiri-bawah |
+| `Kartu proyek besar` | gambar atas `aspect-ratio` ±16:10 + badan `#171614`; judul Anton 30px, tipe, deskripsi, chip teknologi, link Demo/Kode; hover gambar `scale(1.05)` |
+| `Chip teknologi` | pill kecil `border: 1px solid #35322D`, padding `4px 10px`, font 12px/600, warna `muted` |
+| `Slider sertifikat` | track horizontal `display:flex`, `overflow-x:auto`, `scroll-snap-type: x mandatory`, `overscroll-behavior-x: contain`, scrollbar disembunyikan; tiap kartu `scroll-snap-align: start`, lebar `clamp(260px, 32vw, 360px)`, radius 12px, padding 26px, warna token; tombol panah bulat + progress bar |
 | `GhostText` | Anton uppercase, transparan, stroke `rgba(237,230,223,.13)`, `white-space: nowrap`, posisi absolute, `aria-hidden` |
 | `StikerFloat` | PNG dekoratif absolute `z-index: -1`, `pointer-events: none`, animasi float |
 | `Marquee` | strip `overflow: hidden`, track `width: max-content`, **dua span identik** berjajar (agar loop mulus `translateX(-50%)`) |
@@ -165,12 +167,26 @@ delay per elemen via `data-delay` (umumnya 100–420ms, langkah ±100–140ms).
 | Spin (bintang SVG, lingkaran teks) | `rs-spin 18s linear infinite` |
 | Ghost drift (jika `animation-timeline: view()` didukung) | `translate: 6% 0 → -14% 0`, timeline scroll |
 | Hover pill | `translateY(-3px)`, 0.2s |
-| Hover gambar tile | `scale(1.05)`, 0.5s |
+| Hover gambar tile/kartu proyek | `scale(1.05)`, 0.5s |
 
 ### 4.3 Aturan wajib
 
 - **`prefers-reduced-motion: reduce`** → semua animasi & transisi di atas dimatikan. Implementasi reveal **harus** memeriksa media ini lebih dulu (lihat skrip di `Main.dc.html`).
 - Animasi reveal tidak boleh menyembunyikan konten permanen bila JS gagal — konten harus tetap terbaca tanpa animasi.
+
+### 4.4 Slider sertifikat
+
+Slider horizontal tanpa library, memakai scroll native + `scroll-snap`:
+
+| Interaksi | Perilaku |
+| --------- | -------- |
+| Geser touch | Scroll native (`-webkit-overflow-scrolling: touch`), snap ke kartu terdekat |
+| Drag mouse/pen | Pointer Events (`pointerdown/move/up`); setelah drag > 6px, klik pada tautan dibatalkan |
+| Tombol panah | Menggeser satu kartu; tombol nonaktif di ujung |
+| Keyboard | `ArrowLeft`/`ArrowRight` menggeser satu kartu, `Home`/`End` ke ujung |
+| Progress | Bar tipis di bawah slider mengikuti posisi scroll |
+| Animasi | `scroll-behavior: smooth`; otomatis `auto` saat `prefers-reduced-motion: reduce` |
+| Reveal | Hanya container slider yang memakai `data-reveal` (bukan tiap kartu) agar tidak bentrok dengan drag |
 
 ---
 
@@ -178,8 +194,8 @@ delay per elemen via `data-delay` (umumnya 100–420ms, langkah ±100–140ms).
 
 | Lebar | Perubahan |
 | ----- | --------- |
-| `≤ 1100px` | Foto diri pindah ke atas (`order: -1`, full width); grid keahlian 4 → 2 kolom; elemen `.rs-wide` disembunyikan |
-| `≤ 700px` | Logo nav pindah ke baris sendiri, tengah; grid proyek 4 → 2 kolom; grid baris/keahlian/fakta → 1 kolom; elemen `.rs-hide` disembunyikan; stiker latar hero `opacity: .38` dan diperkecil/dipindah; `.rs-stickers` `zoom: .74`; tag hero direposisi (`right: -64px`, font 13px) |
+| `≤ 1100px` | Foto diri panel keahlian pindah ke atas (`order: -1`, full width); grid keahlian 4 → 2 kolom; **grid 3 proyek → 1 kolom**; elemen `.rs-wide` disembunyikan |
+| `≤ 700px` | Logo nav pindah ke baris sendiri, tengah; grid baris/keahlian/fakta → 1 kolom; **kolom foto panel Tentang (`.rs-hide`) disembunyikan**; lebar kartu slider sertifikat `82vw`; elemen `.rs-hide` lain disembunyikan; stiker latar hero `opacity: .38` dan diperkecil/dipindah; `.rs-stickers` `zoom: .74`; tag hero direposisi (`right: -64px`, font 13px) |
 
 Mobile (`Mobile.dc.html`) mempreview kanvas 390px — verifikasi tiap seksi di 390px.
 
@@ -189,7 +205,8 @@ Mobile (`Mobile.dc.html`) mempreview kanvas 390px — verifikasi tiap seksi di 3
 
 - `lang="id"` di `<html>`; seluruh konten berbahasa Indonesia.
 - Target sentuh minimum **44px** (nav, footer, link Demo/Kode, tombol).
-- `aria-label` pada nav ("Navigasi utama"), tombol putar video, dan link demo/kode.
+- `aria-label` pada nav ("Navigasi utama"), tombol panah slider ("Sertifikat sebelumnya"/"Sertifikat berikutnya"), dan link demo/kode.
+- Slider sertifikat dapat dioperasikan keyboard (fokus pada track, `ArrowLeft`/`ArrowRight`/`Home`/`End`); tombol panah memiliki target sentuh ≥ 44px.
 - Elemen dekoratif (stiker, ghost text, marquee, SVG ornamen) → `aria-hidden="true"` / `alt=""`.
 - Gambar konten memakai `alt` deskriptif berbahasa Indonesia.
 - Kontras: teks utama `#EDE6DF` di atas `#0B0B0A`; teks gelap `#0B0B0A` di atas warna token terang.
@@ -213,14 +230,14 @@ Mobile (`Mobile.dc.html`) mempreview kanvas 390px — verifikasi tiap seksi di 3
 | `36ad5976…jpg` | Tampilan web restoran (polaroid hero + tile proyek) | contoh → ganti |
 | `880704ff…jpg` | Terminal (tag hero) | contoh → ganti |
 | `8d9fd3c1…png` | **Foto diri** — placeholder `[Foto Anda, PNG tanpa latar]` | **placeholder wajib ganti** |
-| `210f07b9…jpg` | Sampul video perkenalan — placeholder `[Video perkenalan Anda]` | **placeholder wajib ganti** |
-| `dc9a658b…jpg` | Proyek "PasarPagi" (tile utama + kontak) | contoh proyek |
-| `9f708a5b…jpg` | Proyek "Lintas Karya" | contoh proyek |
-| `5815a6ae…jpg` | Proyek "Jadwalin" | contoh proyek |
-| `03e0dca4…jpg` | Proyek "Jelajah Pulau" (overlay demo) | contoh proyek |
-| `d0e18d2f…jpg` | Proyek "Kelas Rupa" (kartu) | contoh proyek |
-| `3dae92ae…jpg` | Proyek "Klinik Pelita" (kartu) | contoh proyek |
-| `98733d34…jpg` | Proyek "Kebun Kota" (kartu) | contoh proyek |
+| `210f07b9…jpg` | Sampul video perkenalan — **tidak dipakai lagi** (video diganti deskripsi diri) | arsip |
+| `dc9a658b…jpg` | Proyek "PasarPagi" — sementara dipakai sebagai placeholder gambar **BinaEdu** | **placeholder wajib ganti** |
+| `5815a6ae…jpg` | Proyek "Jadwalin" — sementara dipakai sebagai placeholder gambar **FieldGo** | **placeholder wajib ganti** |
+| `d0e18d2f…jpg` | Proyek "Kelas Rupa" — sementara dipakai sebagai placeholder gambar **Nessup** | **placeholder wajib ganti** |
+| `9f708a5b…jpg` | Proyek "Lintas Karya" — tidak dipakai (arsip) | arsip |
+| `03e0dca4…jpg` | Proyek "Jelajah Pulau" — tidak dipakai (arsip) | arsip |
+| `3dae92ae…jpg` | Proyek "Klinik Pelita" — tidak dipakai (arsip) | arsip |
+| `98733d34…jpg` | Proyek "Kebun Kota" — tidak dipakai (arsip) | arsip |
 
 Font **Anton** & **Inter** dimuat dari Google Fonts di mockup — di aplikasi gunakan `next/font/google` (tanpa request runtime ke pihak ketiga).
 

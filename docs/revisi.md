@@ -1,0 +1,5 @@
+1. Sesuaikan kembali dengan data yang di PRD
+2. Tambahkan deskripsi diri berikut untuk mengganti "video perkenalan". Teks deskripsi diri: "Mahasiswa Sistem Informasi UNNES semester 5 dengan pengalaman satu tahun di web development, berfokus pada front-end. Terampil menggunakan React, Next.js, TypeScript, dan Tailwind CSS untuk membangun antarmuka responsif, serta PostgreSQL dan Supabase untuk sisi data. Telah membangun tiga proyek web full-stack, yaitu BinaEdu (agregator peluang akademik), FieldGo (sistem pemesanan lapangan), serta Nessup (platform event dan tiket). Terbiasa menerapkan praktik keamanan dasar seperti autentikasi aman, validasi input, dan pembatasan akses data.". 
+3. Proyek jadikan 3 proyek besar saja yang ditampilkan
+4. bagaian sertifikat pisah saja buat menjadi slide bisa digeser kekanan dan kekiri beserta animation slide yang smoth dan menarik
+5. 
