@@ -30,6 +30,7 @@ export function Reveal() {
     }
 
     const waiting = new Map<Element, Animation>();
+    const animations: Animation[] = [];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -61,12 +62,21 @@ export function Reveal() {
         }
       );
       animation.pause();
-      animation.onfinish = () => animation.cancel();
+      // Animasi sengaja dibiarkan selesai pada frame terakhir (fill: both) agar
+      // konten tetap tampil. Jangan cancel di onfinish — pada StrictMode,
+      // animasi paused dari effect pertama bisa mengambil alih dan
+      // menyembunyikan konten lagi.
+      animations.push(animation);
       waiting.set(el, animation);
       observer.observe(el);
     });
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      // Batalkan semua animasi milik effect ini (StrictMode/remount) supaya
+      // tidak ada animasi paused yang tertinggal di opacity 0.
+      animations.forEach((animation) => animation.cancel());
+    };
   }, []);
 
   return null;
