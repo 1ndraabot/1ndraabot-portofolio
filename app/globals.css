@@ -119,6 +119,26 @@ body {
   white-space: nowrap;
 }
 
+/* Slider sertifikat — design-system.md §3 & §4.4.
+   Scroll native + snap; scrollbar disembunyikan; touch swipe tetap native. */
+.rs-slider {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.rs-slider::-webkit-scrollbar {
+  display: none;
+}
+.rs-slider > * {
+  flex: 0 0 clamp(260px, 30vw, 360px);
+  scroll-snap-align: start;
+}
+
 /* Teks ghost outline di latar seksi (§3) */
 .rs-ghost {
   font-family: var(--font-display);
@@ -175,6 +195,9 @@ body {
   .rs-skills {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .rs-projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media (max-width: 700px) {
   .rs-hide {
@@ -194,11 +217,8 @@ body {
   .rs-facts {
     grid-template-columns: minmax(0, 1fr);
   }
-  .rs-works {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .rs-row {
-    grid-template-columns: minmax(0, 1fr);
+  .rs-slider > * {
+    flex-basis: 82vw;
   }
   .rs-skills {
     grid-template-columns: minmax(0, 1fr);
@@ -234,5 +254,8 @@ body {
   .rs-pill,
   .rs-tile img {
     transition: none;
+  }
+  .rs-slider {
+    scroll-behavior: auto;
   }
 }

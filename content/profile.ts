@@ -5,7 +5,7 @@
  * - Semua komponen membaca data dari file ini; dilarang menulis teks profil
  *   langsung di dalam komponen seksi.
  * - Nilai placeholder ditulis dengan kurung siku `[...]` agar mudah dicari —
- *   rilis v1 harus bebas pola `[` di file ini.
+ *   daftar materi yang masih perlu dilengkapi ada di docs/need-content.md.
  * - Mengganti data diri = edit file ini (+ sinkronkan tabel PRD bila kolom
  *   berubah), TIDAK mengedit komponen.
  */
@@ -25,39 +25,36 @@ export type Pengalaman = {
   warna: WarnaToken;
   jabatan: string;
   tempat: string;
+  /** Boleh kosong; daftar bullet tidak dirender sampai isinya tersedia. */
   poin: string[];
 };
 
-export type PendidikanSertifikat = {
+export type Pendidikan = {
   periode: string;
   nama: string;
   detail: string;
   warna: WarnaToken;
 };
 
-export type ProyekTile = {
+export type Sertifikat = {
   nama: string;
-  tipe: string;
-  /** "besar" = tile utama 2×2, "kecil" = tile biasa. */
-  ukuran: "besar" | "kecil";
-  /** Tile dengan overlay tombol "Lihat demo" (Jelajah Pulau di desain). */
-  overlayDemo?: boolean;
-  /** Tujuan tombol overlay (wajib bila overlayDemo aktif). */
-  linkDemo?: string;
-  /** Jalur gambar di folder public/ (diisi saat aset siap). */
-  gambar: string;
-  alt: string;
+  penerbit: string;
+  periode: string;
+  warna: WarnaToken;
+  /** Link kredensial opsional — belum tersedia, tambahkan saat sudah ada. */
+  linkKredensial?: string;
 };
 
-export type ProyekRinci = {
+export type ProyekUtama = {
   nama: string;
+  tipe: string;
   deskripsi: string;
-  peran: string;
-  teknologi: string;
+  teknologi: string[];
+  /** Jalur gambar di folder public/ — sementara memakai aset placeholder. */
   gambar: string;
   alt: string;
-  linkDemo: string;
-  linkKode: string;
+  linkDemo?: string;
+  linkKode?: string;
 };
 
 export type KartuKeahlian = {
@@ -73,33 +70,37 @@ export type TautanNav = {
 
 export const profile = {
   // ── Identitas (PRD §3) ────────────────────────────────────────────────
-  nama: "Raka Senja", // ⚠ dari desain — ganti di sini bila ingin nama lain
+  nama: "Adhitya Raynar Indrasta",
   peran: "Website Developer", // H1 hero = peran dipecah per kata
-  domisili: "[Kota]",
-  ketersediaan: "[penuh waktu / magang / lepas]",
+  domisili: "Semarang, Jawa Tengah, Indonesia",
+  ketersediaan: "Magang",
 
   kontak: {
-    email: "[email Anda]",
-    github: "[GitHub]",
-    linkedin: "[LinkedIn]",
-    whatsapp: "[WhatsApp]",
+    email: "rayindasta@gmail.com",
+    github: "https://github.com/1ndraabot",
+    linkedin: "https://www.linkedin.com/in/adhitya-raynar-indrasta",
+    whatsapp: "https://wa.me/6281215451864",
   },
 
-  linkCv: "[https://example.com/cv-raka-senja.pdf]",
+  linkCv: "[link CV]",
 
-  // ── Teks seksi (nilai dari mockup) ───────────────────────────────────
+  // ── Teks seksi ────────────────────────────────────────────────────────
   intro: {
     utama:
-      "Saya Raka Senja, website developer dari [Kota]. Saya membangun website yang rapi, cepat, dan nyaman dipakai.",
+      "Saya Adhitya Raynar Indrasta, website developer dari Semarang. Saya membangun website yang rapi, cepat, dan nyaman dipakai.",
     ketersediaan:
-      "Terbuka untuk posisi [penuh waktu / magang / lepas]. Pengalaman dan proyek saya ada di bawah.",
+      "Terbuka untuk posisi magang. Pengalaman dan proyek saya ada di bawah.",
   },
   tagHero: "HTML + CSS + JavaScript",
   tentang: {
-    heading: "Tentang Raka",
+    heading: "Tentang Adhitya",
     pendamping:
       "Saya senang mengubah kebutuhan yang rumit menjadi halaman yang mudah dipahami, dari rancangan, kode, sampai website tayang.",
-    keteranganVideo: "[Video perkenalan Anda]",
+    /** Menggantikan video perkenalan (docs/revisi.md poin 2). */
+    deskripsiDiri: [
+      "Mahasiswa Sistem Informasi UNNES semester 5 dengan pengalaman satu tahun di web development, berfokus pada front-end. Terampil menggunakan React, Next.js, TypeScript, dan Tailwind CSS untuk membangun antarmuka responsif, serta PostgreSQL dan Supabase untuk sisi data.",
+      "Telah membangun tiga proyek web full-stack, yaitu BinaEdu (agregator peluang akademik), FieldGo (sistem pemesanan lapangan), serta Nessup (platform event dan tiket). Terbiasa menerapkan praktik keamanan dasar seperti autentikasi aman, validasi input, dan pembatasan akses data.",
+    ],
   },
   pengalaman: {
     heading: "Pengalaman",
@@ -109,7 +110,7 @@ export const profile = {
   proyek: {
     heading: "Proyek Web",
     pendamping:
-      "Website pilihan beserta peran saya, teknologi yang dipakai, dan tautan untuk mencobanya.",
+      "Tiga proyek pilihan beserta teknologi yang dipakai dan tautan untuk melihatnya.",
   },
   keahlian: {
     heading: "Keahlian",
@@ -118,13 +119,13 @@ export const profile = {
   kontakSeksi: {
     heading1: "Ayo Kerja",
     heading2: "Bareng",
-    pendamping:
-      "Sedang mencari website developer untuk tim Anda? Saya senang bisa berdiskusi.",
+    pendamping: "Learn, Practice, Implement!",
   },
 
   // ── Marquee (2 strip) ────────────────────────────────────────────────
   marquee: {
-    teknologi: "HTML + CSS + JavaScript + React + Next.js + Tailwind CSS + WordPress +",
+    teknologi:
+      "HTML + CSS + JavaScript + React + Next.js + TypeScript + Tailwind CSS + Supabase +",
     ajakan: "Terbuka untuk peluang baru + Mari berdiskusi +",
   },
 
@@ -150,9 +151,9 @@ export const profile = {
 
   // ── Kartu fakta (Tentang) ────────────────────────────────────────────
   fakta: [
-    { label: "Domisili", nilai: "[Kota Anda]", warna: "cream" },
-    { label: "Pendidikan terakhir", nilai: "[Jurusan]", warna: "accent" },
-    { label: "Bahasa", nilai: "[Bahasa dikuasai]", warna: "teal" },
+    { label: "Domisili", nilai: "Semarang", warna: "cream" },
+    { label: "Pendidikan terakhir", nilai: "Sistem Informasi", warna: "accent" },
+    { label: "Bahasa", nilai: "Inggris, Indonesia", warna: "teal" },
   ] satisfies Fakta[],
 
   // ── Media pribadi (aset diisi nanti di public/) ──────────────────────
@@ -161,150 +162,116 @@ export const profile = {
       src: "/images/foto-diri.png",
       keterangan: "[Foto Anda, PNG tanpa latar]",
     },
-    video: {
-      poster: "/images/video-cover.jpg",
-      keterangan: "[Video perkenalan Anda]",
-    },
   },
 
   // ── Pengalaman (PRD §3.1) ────────────────────────────────────────────
   riwayatKerja: [
     {
-      periode: "[Tahun] – kini",
+      periode: "Sep 2026 – Nov 2026",
       warna: "accent",
-      jabatan: "Website Developer",
-      tempat: "[Nama perusahaan] · [Kota]",
-      poin: [
-        "[Website atau fitur yang Anda bangun]",
-        "[Hasilnya, dengan angka yang bisa dibuktikan]",
-      ],
+      jabatan: "Data Entry Intern",
+      tempat: "UPT Kearsipan UNSOED · Banyumas, Jawa Tengah",
+      poin: [],
     },
     {
-      periode: "[Tahun – Tahun]",
+      periode: "Mei 2026 – Sep 2026",
       warna: "teal",
-      jabatan: "Developer Lepas",
-      tempat: "[Klien atau platform]",
-      poin: [
-        "[Jenis website yang dikerjakan]",
-        "[Tanggung jawab Anda dari awal sampai tayang]",
-      ],
-    },
-    {
-      periode: "[Bulan – Bulan]",
-      warna: "red",
-      jabatan: "Magang Web",
-      tempat: "[Nama instansi] · [Kota]",
-      poin: ["[Tugas utama dan alat yang dipakai]"],
+      jabatan: "IT Support Intern",
+      tempat: "LPTSI UNSOED · Banyumas, Jawa Tengah",
+      poin: [],
     },
   ] satisfies Pengalaman[],
 
-  // ── Pendidikan & sertifikat (PRD §3) ─────────────────────────────────
-  pendidikanSertifikat: [
+  // ── Pendidikan (PRD §3) ──────────────────────────────────────────────
+  pendidikan: [
     {
-      periode: "[Tahun – Tahun]",
-      nama: "[Nama kampus / sekolah]",
-      detail: "[Jurusan] · [IPK atau prestasi]",
+      periode: "2024 – Sekarang",
+      nama: "Universitas Negeri Semarang",
+      detail: "S1 Sistem Informasi · IPK 3,81",
       warna: "cream",
     },
+  ] satisfies Pendidikan[],
+
+  // ── Sertifikat (PRD §3.3) — ditampilkan sebagai slider ───────────────
+  sertifikat: [
     {
-      periode: "[Tahun]",
-      nama: "[Nama sertifikat]",
-      detail: "[Lembaga penerbit]",
+      nama: "CCNA: Switching, Routing, and Wireless Essentials",
+      penerbit: "Cisco Networking Academy",
+      periode: "Okt 2022",
+      warna: "teal",
+    },
+    {
+      nama: "Junior Cybersecurity Analyst Career Path",
+      penerbit: "Cisco Networking Academy",
+      periode: "Jun 2026",
       warna: "accent",
     },
     {
-      periode: "[Tahun]",
-      nama: "[Bootcamp / kursus]",
-      detail: "[Materi utama yang dipelajari]",
+      nama: "Cybersecurity Fundamentals",
+      penerbit: "IBM SkillsBuild",
+      periode: "Okt 2026",
       warna: "lime",
     },
-  ] satisfies PendidikanSertifikat[],
-
-  // ── Proyek (PRD §3.2 — contoh dari desain, diganti bertahap) ─────────
-  proyekTiles: [
     {
-      nama: "PasarPagi",
-      tipe: "Toko online · Next.js",
-      ukuran: "besar",
+      nama: "Getting Started with Threat Intelligence and Hunting",
+      penerbit: "IBM SkillsBuild",
+      periode: "Okt 2026",
+      warna: "orange",
+    },
+  ] satisfies Sertifikat[],
+
+  // ── Proyek utama (PRD §3.2) — tiga kartu besar ───────────────────────
+  proyekUtama: [
+    {
+      nama: "BinaEdu",
+      tipe: "Agregator peluang akademik",
+      deskripsi:
+        "Agregator peluang akademik yang membantu mahasiswa menemukan beasiswa, lomba, dan kegiatan belajar.",
+      teknologi: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
       gambar: "/images/proyek/pasarpagi.jpg",
-      alt: "Website toko online PasarPagi",
+      alt: "Pratinjau proyek BinaEdu (gambar sementara)",
+      linkKode: "https://github.com/1ndraabot/binaedu",
     },
     {
-      nama: "Lintas Karya",
-      tipe: "Profil usaha",
-      ukuran: "kecil",
-      gambar: "/images/proyek/lintas-karya.jpg",
-      alt: "Website profil studio Lintas Karya",
-    },
-    {
-      nama: "Jadwalin",
-      tipe: "Reservasi",
-      ukuran: "kecil",
+      nama: "FieldGo",
+      tipe: "Pemesanan lapangan",
+      deskripsi:
+        "Sistem pemesanan lapangan dengan jadwal, ketersediaan, dan proses booking yang jelas.",
+      teknologi: ["Next.js", "TypeScript", "Supabase"],
       gambar: "/images/proyek/jadwalin.jpg",
-      alt: "Website pemesanan jadwal Jadwalin",
+      alt: "Pratinjau proyek FieldGo (gambar sementara)",
+      linkKode: "https://github.com/1ndraabot/fieldgo",
     },
     {
-      nama: "Jelajah Pulau",
-      tipe: "Wisata",
-      ukuran: "kecil",
-      overlayDemo: true,
-      linkDemo: "[link demo]",
-      gambar: "/images/proyek/jelajah-pulau.jpg",
-      alt: "Website wisata Jelajah Pulau",
-    },
-    {
-      nama: "Dapur Teduh",
-      tipe: "Restoran",
-      ukuran: "kecil",
-      gambar: "/images/proyek/dapur-teduh.jpg",
-      alt: "Website restoran Dapur Teduh",
-    },
-  ] satisfies ProyekTile[],
-
-  proyekRinci: [
-    {
-      nama: "Kelas Rupa",
-      deskripsi: "Website kursus dengan daftar kelas dan halaman pendaftaran.",
-      peran: "[peran Anda]",
-      teknologi: "React",
+      nama: "Nessup",
+      tipe: "Event & tiket",
+      deskripsi:
+        "Platform event dan tiket untuk menampilkan acara serta mengelola pemesanan tiket.",
+      teknologi: ["Next.js", "TypeScript", "Supabase"],
       gambar: "/images/proyek/kelas-rupa.jpg",
-      alt: "Website kursus Kelas Rupa",
-      linkDemo: "[link demo]",
-      linkKode: "[link kode]",
+      alt: "Pratinjau proyek Nessup (gambar sementara)",
     },
-    {
-      nama: "Klinik Pelita",
-      deskripsi: "Pendaftaran pasien secara online agar antrean lebih teratur.",
-      peran: "[peran Anda]",
-      teknologi: "WordPress",
-      gambar: "/images/proyek/klinik-pelita.jpg",
-      alt: "Website pendaftaran Klinik Pelita",
-      linkDemo: "[link demo]",
-      linkKode: "[link kode]",
-    },
-    {
-      nama: "Kebun Kota",
-      deskripsi: "Situs komunitas berisi panduan menanam dan jadwal kegiatan.",
-      peran: "[peran Anda]",
-      teknologi: "Tailwind CSS",
-      gambar: "/images/proyek/kebun-kota.jpg",
-      alt: "Website komunitas Kebun Kota",
-      linkDemo: "[link demo]",
-      linkKode: "[link kode]",
-    },
-  ] satisfies ProyekRinci[],
+  ] satisfies ProyekUtama[],
 
-  // ── Keahlian (PRD §3.3) ──────────────────────────────────────────────
+  // ── Keahlian (PRD §3.5) ──────────────────────────────────────────────
   kartuKeahlian: [
     {
       judul: "Frontend",
       warna: "teal",
-      items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS"],
+      items: [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+      ],
     },
     {
       judul: "Backend",
       warna: "orange",
-      items: ["Node.js", "PHP", "WordPress", "MySQL", "REST API"],
+      items: ["Node.js", "PostgreSQL", "Supabase", "REST API"],
     },
     {
       judul: "Alat Kerja",

@@ -1,15 +1,16 @@
 import Image from "next/image";
 import { profile } from "@/content/profile";
 import { SectionHeading } from "@/app/components/ui/SectionHeading";
+import { SertifikatSlider } from "@/app/components/ui/SertifikatSlider";
 import { warnaKartu } from "@/app/components/ui/warna";
 
 /** Pengalaman (#pengalaman) — design-system.md §2 poin 6, sumber: docs/Main.dc.html.
  *  Latar foto gelap full-bleed, ghost "Perjalanan Karier", kolom "Kerja"
- *  (kartu gelap, badge tahun warna bergantian) dan kolom "Pendidikan &
- *  Sertifikat" (kartu terang). Animasi reveal via data-reveal
- *  (komponen Reveal, design-system.md §4.1). */
+ *  (kartu gelap, badge periode warna bergantian), kolom "Pendidikan" (kartu
+ *  terang), lalu blok Sertifikat full-width berupa slider horizontal.
+ *  Animasi reveal via data-reveal (komponen Reveal, design-system.md §4.1). */
 
-const { pengalaman, riwayatKerja, pendidikanSertifikat } = profile;
+const { pengalaman, riwayatKerja, pendidikan, sertifikat } = profile;
 
 export function Experience() {
   return (
@@ -91,11 +92,13 @@ export function Experience() {
                   {kerja.jabatan}
                 </h4>
                 <div className="mt-1 text-sm text-muted">{kerja.tempat}</div>
-                <ul className="mt-3.5 list-disc pl-[18px] text-[15px] leading-[1.65]">
-                  {kerja.poin.map((poin) => (
-                    <li key={poin}>{poin}</li>
-                  ))}
-                </ul>
+                {kerja.poin.length > 0 && (
+                  <ul className="mt-3.5 list-disc pl-[18px] text-[15px] leading-[1.65]">
+                    {kerja.poin.map((poin) => (
+                      <li key={poin}>{poin}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </article>
           ))}
@@ -103,27 +106,36 @@ export function Experience() {
 
         <div className="flex flex-[1_1_320px] flex-col gap-4">
           <h3 className="m-0 font-display text-[32px] uppercase text-accent">
-            Pendidikan &amp; Sertifikat
+            Pendidikan
           </h3>
-          {pendidikanSertifikat.map((pendidikan, index) => (
+          {pendidikan.map((item, index) => (
             <article
-              key={pendidikan.nama}
-              className={`rounded-card p-[26px] ${warnaKartu[pendidikan.warna]}`}
+              key={item.nama}
+              className={`rounded-card p-[26px] ${warnaKartu[item.warna]}`}
               data-reveal="right"
               data-delay={index * 120}
             >
-              <div className="text-[13px] font-extrabold">
-                {pendidikan.periode}
-              </div>
+              <div className="text-[13px] font-extrabold">{item.periode}</div>
               <h4 className="mb-1 mt-2 font-display text-[28px] uppercase">
-                {pendidikan.nama}
+                {item.nama}
               </h4>
-              <div className="text-[15px] leading-[1.6]">
-                {pendidikan.detail}
-              </div>
+              <div className="text-[15px] leading-[1.6]">{item.detail}</div>
             </article>
           ))}
         </div>
+      </div>
+
+      {/* Sertifikat — slider horizontal full-width */}
+      <div className="mt-14" data-reveal="up">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+          <h3 className="m-0 font-display text-[32px] uppercase text-accent">
+            Sertifikat
+          </h3>
+          <p className="m-0 text-sm text-muted">
+            {sertifikat.length} sertifikat · geser untuk melihat semua
+          </p>
+        </div>
+        <SertifikatSlider sertifikat={sertifikat} />
       </div>
     </section>
   );

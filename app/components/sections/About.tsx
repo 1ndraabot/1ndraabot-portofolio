@@ -4,9 +4,9 @@ import { SectionHeading } from "@/app/components/ui/SectionHeading";
 import { warnaKartu } from "@/app/components/ui/warna";
 
 /** Tentang (#tentang) — design-system.md §2 poin 5, sumber: docs/Main.dc.html.
- *  Ghost text "Profil Developer", stiker melayang, karakter "{ }", media video
- *  perkenalan (placeholder, tanpa pemutar), dan 3 kartu fakta.
- *  Animasi reveal via data-reveal (komponen Reveal, design-system.md §4.1). */
+ *  Ghost text "Profil Developer", stiker melayang, karakter "{ }", panel
+ *  deskripsi diri + kolom foto (menggantikan video perkenalan), dan 3 kartu
+ *  fakta. Animasi reveal via data-reveal (komponen Reveal, §4.1). */
 
 const { tentang, media, fakta } = profile;
 
@@ -53,51 +53,31 @@ export function About() {
         </p>
       </div>
 
-      {/* Media video perkenalan (placeholder) */}
-      <div
-        className="relative h-[clamp(260px,38vw,560px)] overflow-hidden"
-        data-reveal="zoom"
-      >
-        <Image
-          className="absolute inset-0 h-full w-full object-cover object-left-top"
-          src={media.video.poster}
-          alt="Editor kode sebagai sampul video perkenalan"
-          fill
-          sizes="100vw"
-        />
+      {/* Panel deskripsi diri + foto (menggantikan video perkenalan) */}
+      <div className="flex flex-wrap items-stretch gap-5" data-reveal="zoom">
+        <div className="flex min-w-0 flex-[999_1_520px] flex-col justify-center gap-5 rounded-card border border-border-dark bg-surface-dark p-[clamp(24px,4vw,52px)]">
+          {tentang.deskripsiDiri.map((paragraf, index) => (
+            <p
+              key={index}
+              className="m-0 text-[clamp(16px,1.35vw,19px)] leading-[1.75]"
+            >
+              {paragraf}
+            </p>
+          ))}
+        </div>
 
         {/* Kolom kuning berisi foto diri + selotip (tersembunyi ≤700px) */}
-        <div className="rs-hide absolute bottom-0 right-[9%] top-[8%] flex w-[24%] items-end bg-accent">
+        <div className="rs-hide relative flex min-h-[clamp(240px,26vw,400px)] w-[clamp(200px,22vw,300px)] flex-[0_1_300px] items-end justify-center self-stretch overflow-hidden bg-accent">
           <Image
-            className="block h-auto w-full"
+            className="block h-auto w-full object-contain object-bottom"
             src={media.fotoDiri.src}
-            alt=""
+            alt="Foto diri Adhitya Raynar Indrasta"
             width={560}
             height={660}
-            sizes="24vw"
+            sizes="(max-width: 700px) 0px, 22vw"
           />
           <div className="absolute left-[-34px] top-[-4px] h-[26px] w-[90px] -rotate-[38deg] bg-tape" />
           <div className="absolute right-[-34px] top-[-4px] h-[26px] w-[90px] rotate-[38deg] bg-tape" />
-        </div>
-
-        {/* Tombol putar (placeholder — pemutar video di luar cakupan v1) */}
-        <button
-          type="button"
-          aria-label="Putar video perkenalan"
-          className="rs-pill absolute left-[calc(50%-52px)] top-[calc(50%-52px)] flex h-[104px] w-[104px] cursor-pointer items-center justify-center rounded-full border-0 bg-cream p-0 text-bg"
-        >
-          <svg
-            className="ml-2"
-            width={34}
-            height={36}
-            viewBox="0 0 34 36"
-            aria-hidden="true"
-          >
-            <path d="M0 0L34 18L0 36Z" fill="currentColor" />
-          </svg>
-        </button>
-        <div className="absolute left-1/2 top-[calc(50%+68px)] -translate-x-1/2 whitespace-nowrap rounded-full bg-cream px-4 py-2 text-[13px] font-semibold text-bg">
-          {media.video.keterangan}
         </div>
       </div>
 

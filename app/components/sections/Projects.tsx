@@ -3,11 +3,11 @@ import { profile } from "@/content/profile";
 import { SectionHeading } from "@/app/components/ui/SectionHeading";
 
 /** Proyek (#proyek) — design-system.md §2 poin 7, sumber: docs/Main.dc.html.
- *  Ghost "Karya Pilihan", grid bento 4 kolom (tile utama 2×2 + overlay demo)
- *  dan 3 kartu proyek rinci dengan link Demo/Kode.
+ *  Ghost "Karya Pilihan", tiga kartu proyek besar (gambar, judul, tipe,
+ *  deskripsi, chip teknologi, tautan Demo/Kode bila tersedia).
  *  Animasi reveal via data-reveal (komponen Reveal, design-system.md §4.1). */
 
-const { proyek, proyekTiles, proyekRinci } = profile;
+const { proyek, proyekUtama } = profile;
 
 export function Projects() {
   return (
@@ -57,106 +57,80 @@ export function Projects() {
         </p>
       </div>
 
-      {/* Grid bento tile proyek */}
-      <div className="rs-works grid grid-cols-4 gap-5 [grid-auto-rows:clamp(170px,18vw,270px)]">
-        {proyekTiles.map((tile, index) => {
-          const besar = tile.ukuran === "besar";
-          return (
-            <figure
-              key={tile.nama}
-              className={`rs-tile relative m-0 overflow-hidden ${
-                besar ? "col-span-2 row-span-2" : ""
-              }`}
-              data-reveal={besar ? "zoom" : "up"}
-              data-delay={besar ? undefined : index * 100}
-            >
-              <Image
-                className="block h-full w-full object-cover object-top"
-                src={tile.gambar}
-                alt={tile.alt}
-                fill
-                sizes={besar ? "(max-width: 700px) 100vw, 50vw" : "(max-width: 700px) 50vw, 25vw"}
-              />
-              <figcaption
-                className={`absolute bottom-3 left-3 rounded-[6px] bg-bg text-cream ${
-                  besar ? "px-3.5 py-2" : "px-2.5 py-1.5"
-                }`}
-              >
-                <div
-                  className={`font-display uppercase ${
-                    besar ? "text-[24px]" : "text-[18px]"
-                  }`}
-                >
-                  {tile.nama}
-                </div>
-                <div
-                  className={`font-semibold ${
-                    besar ? "text-xs" : "text-[11px]"
-                  }`}
-                >
-                  {tile.tipe}
-                </div>
-              </figcaption>
-              {tile.overlayDemo && tile.linkDemo && (
-                <div className="absolute inset-0 flex items-center justify-center bg-overlay-dark">
-                  <a
-                    href={tile.linkDemo}
-                    className="rs-pill flex min-h-11 items-center whitespace-nowrap rounded-full bg-cream px-[22px] text-sm font-semibold uppercase text-bg"
-                  >
-                    Lihat demo
-                  </a>
-                </div>
-              )}
-            </figure>
-          );
-        })}
-      </div>
+      {/* Tiga kartu proyek besar */}
+      <div className="rs-projects grid grid-cols-3 gap-5">
+        {proyekUtama.map((kartu, index) => {
+          const tautan = kartu as {
+            linkDemo?: string;
+            linkKode?: string;
+          };
+          const linkDemo = tautan.linkDemo;
+          const linkKode = tautan.linkKode;
 
-      {/* Kartu proyek rinci */}
-      <div className="rs-row mt-5 grid grid-cols-3 gap-5">
-        {proyekRinci.map((kartu, index) => (
+          return (
           <article
             key={kartu.nama}
             className="rs-tile flex flex-col overflow-hidden rounded-card border border-border-dark bg-surface-dark"
             data-reveal="up"
             data-delay={index * 140}
           >
-            <div className="relative h-[clamp(220px,22vw,300px)] overflow-hidden">
+            <div className="relative aspect-[16/10] overflow-hidden">
               <Image
                 className="object-cover object-left-top"
                 src={kartu.gambar}
                 alt={kartu.alt}
                 fill
-                sizes="(max-width: 700px) 100vw, 33vw"
+                sizes="(max-width: 1100px) 100vw, 33vw"
               />
             </div>
-            <div className="flex flex-1 flex-col gap-2.5 p-[22px]">
+            <div className="flex flex-1 flex-col gap-3 p-[22px]">
+              <div className="text-[13px] font-extrabold uppercase text-accent">
+                {kartu.tipe}
+              </div>
               <h3 className="m-0 font-display text-[30px] uppercase">
                 {kartu.nama}
               </h3>
               <p className="m-0 text-[15px] leading-[1.6]">{kartu.deskripsi}</p>
-              <div className="text-[13px] text-muted">
-                Peran: {kartu.peran} · {kartu.teknologi}
-              </div>
-              <div className="mt-auto flex gap-6 text-sm font-extrabold uppercase">
-                <a
-                  href={kartu.linkDemo}
-                  aria-label={`Demo ${kartu.nama}`}
-                  className="flex min-h-11 items-center border-b-2 border-accent"
-                >
-                  Demo
-                </a>
-                <a
-                  href={kartu.linkKode}
-                  aria-label={`Kode ${kartu.nama}`}
-                  className="flex min-h-11 items-center border-b-2 border-accent"
-                >
-                  Kode
-                </a>
-              </div>
+              <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                {kartu.teknologi.map((teknologi) => (
+                  <li
+                    key={teknologi}
+                    className="rounded-full border border-border-dark px-2.5 py-1 text-[12px] font-semibold text-muted"
+                  >
+                    {teknologi}
+                  </li>
+                ))}
+              </ul>
+              {(linkDemo || linkKode) && (
+                <div className="mt-auto flex gap-6 pt-2 text-sm font-extrabold uppercase">
+                  {linkDemo && (
+                    <a
+                      href={linkDemo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Demo ${kartu.nama}`}
+                      className="flex min-h-11 items-center border-b-2 border-accent"
+                    >
+                      Demo
+                    </a>
+                  )}
+                  {linkKode && (
+                    <a
+                      href={linkKode}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Kode ${kartu.nama}`}
+                      className="flex min-h-11 items-center border-b-2 border-accent"
+                    >
+                      Kode
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
