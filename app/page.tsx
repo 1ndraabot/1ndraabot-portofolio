@@ -8,14 +8,16 @@ import { Skills } from "@/app/components/sections/Skills";
 import { Contact } from "@/app/components/sections/Contact";
 import { Footer } from "@/app/components/sections/Footer";
 import { Marquee } from "@/app/components/ui/Marquee";
+import { Reveal } from "@/app/components/ui/Reveal";
 import { profile } from "@/content/profile";
 
-// Urutan render sesuai design-system.md §2. Seluruh seksi sudah lengkap;
-// Fase 8 menambahkan animasi reveal (docs/PRD.md §7).
+// Urutan render sesuai design-system.md §2. Reveal scroll global aktif untuk
+// semua elemen bertanda data-reveal (design-system.md §4.1).
 export default function Home() {
   return (
     <>
       <Nav />
+      <Reveal />
       <main className="flex flex-1 flex-col">
         <Hero />
         <SkillsPanel />

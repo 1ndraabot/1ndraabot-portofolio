@@ -2,7 +2,7 @@ import Image from "next/image";
 import { profile } from "@/content/profile";
 
 /** Hero (#atas) — design-system.md §2 poin 2, sumber: docs/Main.dc.html.
- *  Animasi reveal (data-reveal) ditambahkan di Fase 8 (docs/PRD.md §7). */
+ *  Animasi reveal via data-reveal (komponen Reveal, design-system.md §4.1). */
 
 // H1 = peran dipecah per kata: "Website" / "Developer".
 const kataPeran = profile.peran.split(" ");
@@ -74,7 +74,11 @@ export function Hero() {
         </svg>
 
         {/* Tag terminal + label teknologi */}
-        <div className="rs-tag absolute right-[-80px] top-[34px] z-[2] flex rotate-3 items-center">
+        <div
+          className="rs-tag absolute right-[-80px] top-[34px] z-[2] flex rotate-3 items-center"
+          data-reveal="right"
+          data-delay="250"
+        >
           <Image
             className="h-auto w-[clamp(72px,7vw,96px)] border-4 border-cream object-cover"
             src="/images/foto-terminal.jpg"
@@ -90,17 +94,27 @@ export function Hero() {
 
         {/* Judul besar dua kata */}
         <h1 className="relative m-0 flex flex-wrap justify-between gap-x-[0.2em] font-display text-hero font-normal uppercase">
-          {kataPeran.map((kata) => (
-            <span key={kata}>{kata}</span>
+          {kataPeran.map((kata, index) => (
+            <span key={kata} data-reveal="up" data-delay={index * 140}>
+              {kata}
+            </span>
           ))}
         </h1>
       </div>
 
       {/* Perkenalan + CTA */}
       <div className="flex flex-wrap items-end justify-between gap-6 gap-x-12 pt-7 text-base leading-[1.6]">
-        <p className="m-0 max-w-[400px] flex-[1_1_280px]">{profile.intro.utama}</p>
-        <p className="m-0 max-w-[380px] flex-[1_1_280px]">{profile.intro.ketersediaan}</p>
-        <div className="flex flex-wrap items-center gap-4 gap-x-7">
+        <p className="m-0 max-w-[400px] flex-[1_1_280px]" data-reveal="up" data-delay="260">
+          {profile.intro.utama}
+        </p>
+        <p className="m-0 max-w-[380px] flex-[1_1_280px]" data-reveal="up" data-delay="340">
+          {profile.intro.ketersediaan}
+        </p>
+        <div
+          className="flex flex-wrap items-center gap-4 gap-x-7"
+          data-reveal="up"
+          data-delay="420"
+        >
           <a
             href={profile.linkCv}
             className="rs-pill flex min-h-[52px] items-center gap-2.5 rounded-full bg-accent px-7 font-extrabold uppercase text-bg"

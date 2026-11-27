@@ -5,7 +5,7 @@ import { SectionHeading } from "@/app/components/ui/SectionHeading";
 /** Proyek (#proyek) — design-system.md §2 poin 7, sumber: docs/Main.dc.html.
  *  Ghost "Karya Pilihan", grid bento 4 kolom (tile utama 2×2 + overlay demo)
  *  dan 3 kartu proyek rinci dengan link Demo/Kode.
- *  Animasi reveal menyusul di Fase 8. */
+ *  Animasi reveal via data-reveal (komponen Reveal, design-system.md §4.1). */
 
 const { proyek, proyekTiles, proyekRinci } = profile;
 
@@ -47,7 +47,10 @@ export function Projects() {
       </svg>
 
       {/* Heading + pendamping */}
-      <div className="mb-8 flex flex-wrap-reverse items-end justify-between gap-6 gap-x-12">
+      <div
+        className="mb-8 flex flex-wrap-reverse items-end justify-between gap-6 gap-x-12"
+        data-reveal="up"
+      >
         <SectionHeading>{proyek.heading}</SectionHeading>
         <p className="rs-right m-0 max-w-[440px] text-[17px] leading-[1.6]">
           {proyek.pendamping}
@@ -56,7 +59,7 @@ export function Projects() {
 
       {/* Grid bento tile proyek */}
       <div className="rs-works grid grid-cols-4 gap-5 [grid-auto-rows:clamp(170px,18vw,270px)]">
-        {proyekTiles.map((tile) => {
+        {proyekTiles.map((tile, index) => {
           const besar = tile.ukuran === "besar";
           return (
             <figure
@@ -64,6 +67,8 @@ export function Projects() {
               className={`rs-tile relative m-0 overflow-hidden ${
                 besar ? "col-span-2 row-span-2" : ""
               }`}
+              data-reveal={besar ? "zoom" : "up"}
+              data-delay={besar ? undefined : index * 100}
             >
               <Image
                 className="block h-full w-full object-cover object-top"
@@ -109,10 +114,12 @@ export function Projects() {
 
       {/* Kartu proyek rinci */}
       <div className="rs-row mt-5 grid grid-cols-3 gap-5">
-        {proyekRinci.map((kartu) => (
+        {proyekRinci.map((kartu, index) => (
           <article
             key={kartu.nama}
             className="rs-tile flex flex-col overflow-hidden rounded-card border border-border-dark bg-surface-dark"
+            data-reveal="up"
+            data-delay={index * 140}
           >
             <div className="relative h-[clamp(220px,22vw,300px)] overflow-hidden">
               <Image

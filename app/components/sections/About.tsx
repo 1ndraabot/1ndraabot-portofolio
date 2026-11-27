@@ -6,7 +6,7 @@ import { warnaKartu } from "@/app/components/ui/warna";
 /** Tentang (#tentang) — design-system.md §2 poin 5, sumber: docs/Main.dc.html.
  *  Ghost text "Profil Developer", stiker melayang, karakter "{ }", media video
  *  perkenalan (placeholder, tanpa pemutar), dan 3 kartu fakta.
- *  Animasi reveal (data-reveal) ditambahkan di Fase 8 (docs/PRD.md §7). */
+ *  Animasi reveal via data-reveal (komponen Reveal, design-system.md §4.1). */
 
 const { tentang, media, fakta } = profile;
 
@@ -43,7 +43,10 @@ export function About() {
       </div>
 
       {/* Heading + pendamping */}
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-6 gap-x-12">
+      <div
+        className="mb-8 flex flex-wrap items-end justify-between gap-6 gap-x-12"
+        data-reveal="up"
+      >
         <SectionHeading>{tentang.heading}</SectionHeading>
         <p className="rs-right m-0 max-w-[480px] text-[17px] leading-[1.6]">
           {tentang.pendamping}
@@ -51,7 +54,10 @@ export function About() {
       </div>
 
       {/* Media video perkenalan (placeholder) */}
-      <div className="relative h-[clamp(260px,38vw,560px)] overflow-hidden">
+      <div
+        className="relative h-[clamp(260px,38vw,560px)] overflow-hidden"
+        data-reveal="zoom"
+      >
         <Image
           className="absolute inset-0 h-full w-full object-cover object-left-top"
           src={media.video.poster}
@@ -97,10 +103,12 @@ export function About() {
 
       {/* Kartu fakta */}
       <div className="rs-facts mt-5 grid grid-cols-3 gap-5">
-        {fakta.map((faktaItem) => (
+        {fakta.map((faktaItem, index) => (
           <div
             key={faktaItem.label}
             className={`rounded-badge px-6 py-[22px] ${warnaKartu[faktaItem.warna]}`}
+            data-reveal="up"
+            data-delay={index * 120}
           >
             <div className="text-[13px] font-semibold uppercase">
               {faktaItem.label}

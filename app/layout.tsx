@@ -19,9 +19,18 @@ const inter = Inter({
 });
 
 // Metadata sesuai PRD §4.1 F7, diturunkan dari data profil (single source of truth).
+const judul = `Portofolio ${profile.nama}, ${profile.peran.toLowerCase()}`;
+
 export const metadata: Metadata = {
-  title: `Portofolio ${profile.nama}, ${profile.peran.toLowerCase()}`,
+  title: judul,
   description: profile.intro.utama,
+  openGraph: {
+    title: judul,
+    description: profile.intro.utama,
+    type: "website",
+    locale: "id_ID",
+    siteName: `Portofolio ${profile.nama}`,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -6,7 +6,8 @@ import { warnaKartu } from "@/app/components/ui/warna";
 /** Pengalaman (#pengalaman) — design-system.md §2 poin 6, sumber: docs/Main.dc.html.
  *  Latar foto gelap full-bleed, ghost "Perjalanan Karier", kolom "Kerja"
  *  (kartu gelap, badge tahun warna bergantian) dan kolom "Pendidikan &
- *  Sertifikat" (kartu terang). Animasi reveal menyusul di Fase 8. */
+ *  Sertifikat" (kartu terang). Animasi reveal via data-reveal
+ *  (komponen Reveal, design-system.md §4.1). */
 
 const { pengalaman, riwayatKerja, pendidikanSertifikat } = profile;
 
@@ -51,7 +52,10 @@ export function Experience() {
       </div>
 
       {/* Pendamping + heading (heading di atas saat wrap) */}
-      <div className="mb-10 flex flex-wrap-reverse items-end justify-between gap-6 gap-x-12">
+      <div
+        className="mb-10 flex flex-wrap-reverse items-end justify-between gap-6 gap-x-12"
+        data-reveal="up"
+      >
         <p className="m-0 max-w-[420px] text-[17px] leading-[1.6]">
           {pengalaman.pendamping}
         </p>
@@ -68,10 +72,12 @@ export function Experience() {
           <h3 className="m-0 font-display text-[32px] uppercase text-accent">
             Kerja
           </h3>
-          {riwayatKerja.map((kerja) => (
+          {riwayatKerja.map((kerja, index) => (
             <article
               key={kerja.jabatan}
               className="flex flex-wrap gap-3 gap-x-7 rounded-card border border-border-dark bg-surface-dark p-[26px]"
+              data-reveal="left"
+              data-delay={index * 120}
             >
               <div className="flex-[0_0_150px]">
                 <span
@@ -99,10 +105,12 @@ export function Experience() {
           <h3 className="m-0 font-display text-[32px] uppercase text-accent">
             Pendidikan &amp; Sertifikat
           </h3>
-          {pendidikanSertifikat.map((pendidikan) => (
+          {pendidikanSertifikat.map((pendidikan, index) => (
             <article
               key={pendidikan.nama}
               className={`rounded-card p-[26px] ${warnaKartu[pendidikan.warna]}`}
+              data-reveal="right"
+              data-delay={index * 120}
             >
               <div className="text-[13px] font-extrabold">
                 {pendidikan.periode}

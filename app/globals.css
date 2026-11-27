@@ -81,6 +81,16 @@ body {
   color: var(--color-cream);
 }
 
+/* Ghost text & stiker sengaja keluar tepi seksi — cegah scroll horizontal.
+   Anchor nav halus (PRD §4.1 F2), dimatikan saat reduced-motion (§4.3). */
+html {
+  scroll-behavior: smooth;
+}
+html,
+body {
+  overflow-x: clip;
+}
+
 /*
  * Efek khusus (class rs-*) — nilai disalin dari mockup docs/Main.dc.html
  * via design-system.md §4. Dipakai lintas seksi, jadi didefinisikan di sini.
@@ -212,6 +222,9 @@ body {
 
 /* Aksesibilitas — design-system.md §4.3: matikan semua animasi loop & hover */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .animate-marquee,
   .animate-float,
   .animate-float-slow,

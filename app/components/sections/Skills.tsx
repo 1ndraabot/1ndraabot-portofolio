@@ -6,7 +6,7 @@ import { warnaKartu } from "@/app/components/ui/warna";
 /** Keahlian (#keahlian) — design-system.md §2 poin 8, sumber: docs/Main.dc.html.
  *  Latar foto gelap full-bleed, ghost "Alat & Teknologi", 4 kartu warna
  *  (teal/oranye/kuning/lime) berisi ilustrasi SVG dan chip teknologi.
- *  Animasi reveal (data-reveal) ditambahkan di Fase 8 (docs/PRD.md §7). */
+ *  Animasi reveal via data-reveal (komponen Reveal, design-system.md §4.1). */
 
 const { keahlian, kartuKeahlian } = profile;
 
@@ -117,7 +117,10 @@ export function Skills() {
       />
 
       {/* Pendamping + heading (heading di bawah paragraf saat wrap) */}
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-6 gap-x-12">
+      <div
+        className="mb-8 flex flex-wrap items-end justify-between gap-6 gap-x-12"
+        data-reveal="up"
+      >
         <p className="m-0 max-w-[420px] text-[17px] leading-[1.6]">
           {keahlian.pendamping}
         </p>
@@ -130,10 +133,12 @@ export function Skills() {
 
       {/* Grid kartu keahlian */}
       <div className="rs-skills grid grid-cols-4 gap-5">
-        {kartuKeahlian.map((kartu) => (
+        {kartuKeahlian.map((kartu, index) => (
           <article
             key={kartu.judul}
             className={`flex flex-col gap-[22px] rounded-card p-6 ${warnaKartu[kartu.warna]}`}
+            data-reveal="up"
+            data-delay={index * 120}
           >
             <Ilustrasi judul={kartu.judul} />
             <h3 className="m-0 font-display text-[36px] uppercase">

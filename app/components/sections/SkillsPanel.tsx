@@ -4,13 +4,13 @@ import { profile } from "@/content/profile";
 /** Panel keahlian — design-system.md §2 poin 3, sumber: docs/Main.dc.html.
  *  Panel krem dengan grid-garis 72px, rounded sisi kanan, menjorok dari margin
  *  kanan. Isi: kolom stiker kiri, foto diri (placeholder), kolom stiker kanan.
- *  Animasi reveal (data-reveal) ditambahkan di Fase 8 (docs/PRD.md §7). */
+ *  Animasi reveal via data-reveal (komponen Reveal, design-system.md §4.1). */
 
 const { stikerKeahlian, media } = profile;
 
 function LingkaranKiri() {
   return (
-    <div className="flex h-[196px] w-[196px] -rotate-6 flex-col items-center justify-center gap-2 rounded-full bg-teal text-center">
+    <div className="flex h-[196px] w-[196px] -rotate-6 flex-col items-center justify-center gap-2 rounded-full bg-teal text-center" data-reveal="zoom">
       <svg
         width={48}
         height={30}
@@ -46,7 +46,7 @@ function LingkaranKiri() {
 
 function LingkaranTeksMelingkar() {
   return (
-    <div className="h-[200px] w-[200px] rounded-full bg-lime">
+    <div className="h-[200px] w-[200px] rounded-full bg-lime" data-reveal="zoom" data-delay="300">
       <svg
         className="animate-spin-slow"
         width={200}
@@ -104,10 +104,18 @@ export function SkillsPanel() {
         {/* Kolom stiker kiri */}
         <div className="rs-stickers flex flex-[1_1_260px] flex-wrap content-evenly items-center justify-center gap-8 py-10">
           <LingkaranKiri />
-          <div className="self-center whitespace-pre-line -rotate-7 rounded-badge bg-accent px-5 py-3.5 font-display text-[30px] uppercase leading-[1.12]">
+          <div
+            className="self-center whitespace-pre-line -rotate-7 rounded-badge bg-accent px-5 py-3.5 font-display text-[30px] uppercase leading-[1.12]"
+            data-reveal="left"
+            data-delay="140"
+          >
             {stikerKeahlian.badge1}
           </div>
-          <div className="whitespace-pre-line rotate-10 rounded-badge bg-orange px-5 py-3.5 font-display text-[28px] uppercase leading-[1.12]">
+          <div
+            className="whitespace-pre-line rotate-10 rounded-badge bg-orange px-5 py-3.5 font-display text-[28px] uppercase leading-[1.12]"
+            data-reveal="up"
+            data-delay="260"
+          >
             {stikerKeahlian.badge2}
             <svg
               className="mt-1.5 block"
@@ -125,7 +133,11 @@ export function SkillsPanel() {
         </div>
 
         {/* Foto diri (placeholder) */}
-        <div className="rs-photo relative flex min-w-0 flex-[0_1_470px] flex-col items-center justify-end pt-10">
+        <div
+          className="rs-photo relative flex min-w-0 flex-[0_1_470px] flex-col items-center justify-end pt-10"
+          data-reveal="up"
+          data-delay="100"
+        >
           <Image
             className="block h-auto w-full max-w-[470px]"
             src={media.fotoDiri.src}
@@ -141,7 +153,11 @@ export function SkillsPanel() {
 
         {/* Kolom stiker kanan */}
         <div className="rs-stickers flex flex-[1_1_260px] flex-wrap content-evenly items-center justify-center gap-12 py-10">
-          <div className="whitespace-pre-line rotate-8 rounded-badge bg-red px-[22px] py-3.5 text-center font-display text-[34px] uppercase leading-[1.12]">
+          <div
+            className="whitespace-pre-line rotate-8 rounded-badge bg-red px-[22px] py-3.5 text-center font-display text-[34px] uppercase leading-[1.12]"
+            data-reveal="right"
+            data-delay="180"
+          >
             {stikerKeahlian.badge3}
           </div>
           <LingkaranTeksMelingkar />

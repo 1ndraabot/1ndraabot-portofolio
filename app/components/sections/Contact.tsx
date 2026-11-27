@@ -4,7 +4,7 @@ import { profile } from "@/content/profile";
 /** Kontak (#kontak) — design-system.md §2 poin 9, sumber: docs/Main.dc.html.
  *  Latar foto gelap, ghost bintang teal berputar, H2 raksasa "Ayo Kerja
  *  Bareng" berbayang, 2 foto miring di sisi, pill email/CV, dan baris kontak.
- *  Animasi reveal (data-reveal) ditambahkan di Fase 8 (docs/PRD.md §7). */
+ *  Animasi reveal via data-reveal (komponen Reveal, design-system.md §4.1). */
 
 const { kontakSeksi, kontak, linkCv } = profile;
 
@@ -64,6 +64,7 @@ export function Contact() {
           height={240}
           sizes="(max-width: 700px) 96px, 15vw"
           aria-hidden
+          data-reveal="left"
         />
         <Image
           className="absolute bottom-[-24px] right-[2%] h-[clamp(110px,18vw,240px)] w-[clamp(96px,15vw,200px)] rotate-14 object-cover"
@@ -73,20 +74,31 @@ export function Contact() {
           height={240}
           sizes="(max-width: 700px) 96px, 15vw"
           aria-hidden
+          data-reveal="right"
         />
-        <h2 className="relative m-0 text-center font-display text-[clamp(82px,15vw,216px)] leading-[1.06] uppercase text-shadow-kontak">
+        <h2
+          className="relative m-0 text-center font-display text-[clamp(82px,15vw,216px)] leading-[1.06] uppercase text-shadow-kontak"
+          data-reveal="zoom"
+        >
           {kontakSeksi.heading1}
           <br />
           {kontakSeksi.heading2}
         </h2>
       </div>
 
-      <p className="m-0 max-w-[460px] text-center text-[17px] leading-[1.6]">
+      <p
+        className="m-0 max-w-[460px] text-center text-[17px] leading-[1.6]"
+        data-reveal="up"
+      >
         {kontakSeksi.pendamping}
       </p>
 
       {/* Pill CTA */}
-      <div className="flex flex-wrap justify-center gap-4">
+      <div
+        className="flex flex-wrap justify-center gap-4"
+        data-reveal="up"
+        data-delay="120"
+      >
         <a
           href={`mailto:${kontak.email}`}
           className="rs-pill flex min-h-14 items-center rounded-full bg-accent px-9 text-base font-extrabold uppercase text-bg"
@@ -102,7 +114,11 @@ export function Contact() {
       </div>
 
       {/* Baris kontak */}
-      <div className="text-center text-sm text-muted">
+      <div
+        className="text-center text-sm text-muted"
+        data-reveal="up"
+        data-delay="200"
+      >
         {kontak.email} · {kontak.github} · {kontak.linkedin} · {kontak.whatsapp}
       </div>
     </section>
